@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { asset } from '@/lib/basePath';
 
 // Cinematic video loader. Calls onDone() once it has faded out.
 export default function Loader({ onDone }) {
@@ -60,7 +61,7 @@ export default function Loader({ onDone }) {
       <div id="ld-flash" />
       <div id="loader" style={opacity === 0 ? { transition: 'opacity 0.8s cubic-bezier(.4,0,.2,1)', opacity: 0 } : undefined}>
         <div id="ld-progress"><div id="ld-progress-bar" style={{ width: bar.width, transition: bar.transition }} /></div>
-        <video id="ld-video" ref={videoRef} playsInline src="/audio/video.mp4" />
+        <video id="ld-video" ref={videoRef} playsInline src={asset('/audio/video.mp4')} />
         <div className="ld-center-text">
           <div className="ld-text" id="ldText1">ENTERING THE UNIVERSE...</div>
           <div className={'ld-text ld-text-big' + (text2 ? ' ld-visible' : '')} id="ldText2">WELCOME TO MY UNIVERSE</div>

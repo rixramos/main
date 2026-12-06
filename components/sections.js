@@ -1,6 +1,7 @@
 'use client';
 import { memo } from 'react';
 import { CV_URL, EMAIL, CAREER, FULL_QUOTE, STRENGTHS, WHAT_I_DO } from '@/lib/data';
+import { asset } from '@/lib/basePath';
 import { InlineSvg } from './icons';
 
 const SKILL_ROWS = [
@@ -22,7 +23,7 @@ export const HomeSection = memo(function HomeSection({ scrollToSection }) {
           <div className="hc-wrap">
             <div className="hc-ring" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="hc-photo" src="/images/your-photo.png" alt="John Rick Ramos" />
+            <img className="hc-photo" src={asset('/images/your-photo.png')} alt="John Rick Ramos" />
           </div>
           <a className="hc-contact-bar" href="#" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }}>GET IN TOUCH</a>
         </div>
